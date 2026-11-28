@@ -7,6 +7,7 @@ export type Place = {
   detail: string
   lat: number
   lon: number
+  kind?: string
   countryCode?: string
 }
 

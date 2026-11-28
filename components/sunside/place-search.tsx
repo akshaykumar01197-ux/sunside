@@ -54,6 +54,12 @@ export function PlaceSearch({ label, value, onChange, bias, allowLocate }: Props
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords
+        const outsideIndia = latitude < 6.5 || latitude > 35.7 || longitude < 68.1 || longitude > 97.5
+        if (outsideIndia) {
+          setLocating(false)
+          setLocError('Your location is outside India. SunSide works for journeys within India only.')
+          return
+        }
         let place: Place = { id: 'me', name: 'My location', detail: '', lat: latitude, lon: longitude }
         try {
           const res = await fetch(`/api/places?reverse=1&lat=${latitude}&lon=${longitude}`)
@@ -89,7 +95,7 @@ export function PlaceSearch({ label, value, onChange, bias, allowLocate }: Props
             aria-autocomplete="list"
             aria-activedescendant={open && places[active] ? `${id}-opt-${active}` : undefined}
             autoComplete="off"
-            placeholder="City, town or village"
+            placeholder="Any city, town, village, ghat or hill station in India"
             value={text}
             onChange={(e) => {
               setText(e.target.value)
@@ -154,7 +160,14 @@ export function PlaceSearch({ label, value, onChange, bias, allowLocate }: Props
               onMouseEnter={() => setActive(i)}
               className={`cursor-pointer rounded-lg px-3 py-2 ${i === active ? 'bg-secondary' : ''}`}
             >
-              <span className="block text-sm font-medium text-foreground">{p.name}</span>
+              <span className="flex items-center gap-2">
+                <span className="truncate text-sm font-medium text-foreground">{p.name}</span>
+                {p.kind && (
+                  <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">
+                    {p.kind}
+                  </span>
+                )}
+              </span>
               {p.detail && <span className="block truncate text-xs text-muted-foreground">{p.detail}</span>}
             </li>
           ))}

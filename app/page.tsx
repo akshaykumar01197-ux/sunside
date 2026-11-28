@@ -13,7 +13,7 @@ export default function Page() {
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">SunSide</h1>
         </div>
         <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
-          Find the seat where the sun won&apos;t bother you — on any bus, train or car, between any two places.
+          Find the seat where the sun won&apos;t bother you — on any bus, train or car, between any two places in India — cities, towns, villages, ghats and hill stations.
         </p>
         <HeatLegend />
       </header>
